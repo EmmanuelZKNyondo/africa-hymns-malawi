@@ -142,6 +142,15 @@ export const HomeScreen: React.FC<Props> = ({ navigation }) => {
               <Ionicons name="book-outline" size={28} color={colors.info} />
               <Text style={[styles.actionLabel, { color: colors.text }]}>Prayers</Text>
             </TouchableOpacity>
+
+            <TouchableOpacity 
+              style={[styles.actionCard, { backgroundColor: colors.surface, borderColor: colors.border }]} 
+              activeOpacity={0.7}
+              onPress={() => navigation.navigate('Donate')}
+            >
+              <Ionicons name="heart-circle-outline" size={28} color={colors.warning} />
+              <Text style={[styles.actionLabel, { color: colors.text }]}>Support</Text>
+            </TouchableOpacity>
             
             <TouchableOpacity 
               style={[styles.actionCard, { backgroundColor: colors.surface, borderColor: colors.border }]} 

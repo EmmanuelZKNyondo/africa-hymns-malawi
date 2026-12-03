@@ -1,4 +1,3 @@
-// src/navigation/AppNavigator.tsx
 import React from 'react';
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
@@ -12,9 +11,12 @@ import { PrayersScreen } from '@/screens/PrayersScreen';
 import { PrayerDetailScreen } from '@/screens/PrayerDetailScreen';
 import { FavoritesScreen } from '@/screens/FavoritesScreen';
 import { FavoritesListScreen } from '@/screens/FavoritesListScreen';
+import { DonateScreen } from '@/screens/DonateScreen';
+import { DonateDetailsScreen } from '@/screens/DonateDetailsScreen';
+import { DonateConfirmScreen } from '@/screens/DonateConfirmScreen';
+import { DonateSuccessScreen } from '@/screens/DonateSuccessScreen';
 import { BackButtonHandler } from '@/components/BackButtonHandler';
 
-/* ==================== PARAM LISTS ==================== */
 export type HomeStackParamList = {
   HomeRoot: undefined;
   HymnList: {
@@ -39,6 +41,22 @@ export type HomeStackParamList = {
   };
   FamousSongs: undefined;
   Settings: undefined;
+  Donate: undefined;
+  DonateDetails: {
+    amount: number;
+    donorType: 'anonymous' | 'named';
+  };
+  DonateConfirm: {
+    amount: number;
+    donorType: 'anonymous' | 'named';
+    name?: string;
+    contact?: string;
+  };
+  DonateSuccess: {
+    amount: number;
+    donorType: 'anonymous' | 'named';
+    name?: string;
+  };
 };
 
 export type RootDrawerParamList = {
@@ -49,7 +67,6 @@ export type RootDrawerParamList = {
 const Drawer = createDrawerNavigator<RootDrawerParamList>();
 const HomeStack = createNativeStackNavigator<HomeStackParamList>();
 
-/* ==================== HOME STACK ==================== */
 const HomeStackNavigator = () => (
   <>
     <BackButtonHandler />
@@ -57,7 +74,6 @@ const HomeStackNavigator = () => (
     <HomeStack.Navigator
       screenOptions={{
         headerShown: true,
-        // ✅ Use custom header component as default
         header: (props) => (
           <NavbarHeader
             title={props.route.name === 'HomeRoot' ? 'Africa Hymns' : 'Hymns'}
@@ -66,13 +82,11 @@ const HomeStackNavigator = () => (
           />
         ),
       }}
-    >    
+    >
       <HomeStack.Screen 
         name="HomeRoot" 
         component={HomeScreen} 
-        options={{ 
-          header: () => null // HomeScreen handles its own header via NavbarHeader if needed
-        }} 
+        options={{ header: () => null }} 
       />
       <HomeStack.Screen 
         name="HymnList" 
@@ -102,33 +116,52 @@ const HomeStackNavigator = () => (
       <HomeStack.Screen 
         name="Settings"
         component={SettingsScreen}
-        options={{ header: () => {} }}
+        options={{ header: () => null }}
       />
       <HomeStack.Screen 
         name="PrayerDetail"
         component={PrayerDetailScreen}
-        options={{ header: () => {} }}
+        options={{ header: () => null }}
+      />
+      <HomeStack.Screen 
+        name="Donate"
+        component={DonateScreen}
+        options={{ header: () => null }}
+      />
+      <HomeStack.Screen 
+        name="DonateDetails"
+        component={DonateDetailsScreen}
+        options={{ header: () => null }}
+      />
+      <HomeStack.Screen 
+        name="DonateConfirm"
+        component={DonateConfirmScreen}
+        options={{ header: () => null }}
+      />
+      <HomeStack.Screen 
+        name="DonateSuccess"
+        component={DonateSuccessScreen}
+        options={{ header: () => null }}
       />
     </HomeStack.Navigator>
   </>
 );
 
-/* ==================== MAIN DRAWER ==================== */
 export const AppNavigator: React.FC = () => {
   return (
     <Drawer.Navigator
       drawerContent={(props) => <DrawerContent {...props} />}
       screenOptions={{
         drawerPosition: 'left',
-        drawerStyle: { width: 280, backgroundColor: '#fff' },
+        drawerStyle: { width: 280, backgroundColor: 'transparent' },
         headerShown: true,
         header: (props) => (
           <NavbarHeader
             title="Africa Hymns"
             subtitle="Worship • Study • Unity"
             showBack={false} 
-            rightIcon="menu"
-            onRightPress={() => props.navigation.openDrawer()}
+            leftIcon="menu"
+            onLeftPress={() => props.navigation.openDrawer()}
           />
         ),
       }}

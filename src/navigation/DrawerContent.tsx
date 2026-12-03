@@ -1,4 +1,3 @@
-// src/navigation/DrawerContent.tsx
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -9,7 +8,6 @@ import { useTheme } from '@/utils/theme';
 
 const COUNTRIES = [
   { code: 'mw', name: 'Malawi' },
-  // { code: 'zm', name: 'Zambia' },
 ];
 
 const appName = Constants.expoConfig?.name || 'Africa Hymns';
@@ -72,6 +70,12 @@ export const DrawerContent: React.FC<any> = (props) => {
           icon="book-outline" 
           label="Prayers" 
           onPress={() => handleNavigate('Prayers')} 
+          colors={colors}
+        />
+        <MenuItem 
+          icon="heart-circle-outline" 
+          label="Support / Donate" 
+          onPress={() => handleNavigate('Donate')} 
           colors={colors}
         />
         <MenuItem 
